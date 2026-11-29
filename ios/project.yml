@@ -110,6 +110,7 @@ targets:
         script: |
           set -e
           cd "$SRCROOT/.."
+          unset SDKROOT IPHONEOS_DEPLOYMENT_TARGET PLATFORM_NAME TOOLCHAINS
           make ios-lib build/henge-agent.gz build/tl-samples.dmg
           ./tools/build_ios_restore.sh
         basedOnDependencyAnalysis: false
