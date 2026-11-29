@@ -45,6 +45,7 @@ enum GuestMemory {
         let free = (try? mac.directory.resourceValues(forKeys: [.volumeAvailableCapacityForImportantUsageKey]))?
             .volumeAvailableCapacityForImportantUsage ?? 0
         let room = free > 0 ? UInt64(max(free - (2 << 30), 0)) >> 20 : UInt64.max
+        henge_ios_release_high_room() // held from launch for a Mac app's allocators; a virtual Mac's RAM goes there instead
         let reach = henge_largest_mapping_mb()
         // An 8 GB device cannot hold a 4 GB Mac beside the engine (its code cache and records come to 2.5 GB or
         // more) and iOS: an iPad Pro M4 compressed 7 GB and then closed Henge four minutes in. 3 GB there; macOS
